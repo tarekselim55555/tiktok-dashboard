@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=95c370b6-e115-44f3-a0d6-7b4aeca0b446
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أرقام التيك توك ومراجعة الفيديوهات</title>
+<script src="gate.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>أرقام القناة</h1>
+    <p class="sub" id="account-line">أرقام تيك توك ويوتيوب وإنستجرام، ومراجعة الفيديوهات قبل النشر</p>
+  </div>
+</header>
+
+<nav class="tabs wrap" role="tablist">
+  <button class="tab is-on" data-view="numbers" role="tab" aria-selected="true">الأرقام</button>
+  <button class="tab" data-view="review" role="tab" aria-selected="false">المراجعة</button>
+  <button class="tab" data-view="help" role="tab" aria-selected="false">إيه الأوتوماتيك؟</button>
+</nav>
+
+<main class="wrap">
+
+  <section id="view-numbers" class="view">
+    <div class="card">
+      <div class="card-head">
+        <h2>المنصات</h2>
+        <button type="button" class="btn ghost" id="refresh-btn">حدّث دلوقتي</button>
+      </div>
+      <div id="platform-status" class="status" role="status"></div>
+      <div id="platform-cards"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>الفيديوهات</h2><span class="muted">بتتحدث كل ساعة</span></div>
+      <div id="posts-table"></div>
+    </div>
+    <details class="card"><summary>تسجيل يدوي (أرقام TikTok Studio)</summary>
+    <div id="numbers-status" class="status" role="status"></div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card" id="chart-card">
+      <div class="card-head">
+        <h2>المتابعين مع الوقت</h2>
+        <span class="muted" id="chart-range"></span>
+      </div>
+      <div id="chart"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>أضف أرقام النهاردة</h2>
+        <span class="muted">من TikTok Studio</span>
+      </div>
+      <form id="metrics-form" class="grid-form">
+        <label>المتابعين<input name="followers" inputmode="numeric" placeholder="0"></label>
+        <label>إجمالي الإعجابات<input name="total_likes" inputmode="numeric" placeholder="0"></label>
+        <label>عدد الفيديوهات<input name="video_count" inputmode="numeric" placeholder="0"></label>
+        <label>مشاهدات آخر 7 أيام<input name="views_7d" inputmode="numeric" placeholder="0"></label>
+        <label>زيارات البروفايل (7 أيام)<input name="profile_views_7d" inputmode="numeric" placeholder="0"></label>
+        <label>متوسط وقت المشاهدة (ثانية)<input name="avg_watch_seconds" inputmode="decimal" placeholder="0"></label>
+        <label class="wide">ملاحظة<input name="note" placeholder="مثال: فيديو الهوك التاني جاب مشاهدات أكتر"></label>
+        <div class="wide actions">
+          <button type="submit" class="btn primary" id="metrics-submit">سجّل الأرقام</button>
+          <span class="muted" id="metrics-hint">سطر واحد كل يوم كفاية</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>سجل الأرقام</h2></div>
+      <div id="metrics-log"></div>
+    </div>
+    </details>
+  </section>
+
+  <section id="view-review" class="view" hidden>
+    <div id="review-status" class="status" role="status"></div>
+    <div class="card">
+      <div class="card-head">
+        <h2>مستنية قرارك</h2>
+        <span class="muted" id="pending-count"></span>
+      </div>
+      <div id="pending-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>موافق عليها</h2><span class="muted">دوس "اتنشر" بعد ما ينزل</span></div>
+      <div id="approved-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>مرفوضة</h2><span class="muted">تقدر ترجعها لو غيرت رأيك</span></div>
+      <div id="rejected-list"></div>
+    </div>
+  </section>
+
+  <section id="view-help" class="view" hidden>
+    <div class="card">
+      <div class="card-head"><h2>اللي بيتجاب أوتوماتيك</h2></div>
+      <ul class="plain" id="auto-list"></ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>اللي بتدخله بإيدك</h2></div>
+      <ul class="plain" id="manual-list"></ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>إزاي الفيديوهات بتوصل هنا</h2></div>
+      <p class="muted">أي أداة أو مساعد بيضيف الفيديو في الجدول على طول، وهو بيظهر في "مستنية قرارك". القرار بتاعك بيتسجل في نفس اللحظة.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <span class="muted">صفحة شخصية. الأرقام اللي بتسجلها بتتحفظ على Supabase.</span>
+</footer>
+
+<script src="app.js?v=4"></script>
+</body>
+</html>
