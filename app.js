@@ -337,6 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ---------- المنصات (سحب أوتوماتيك) ---------- */
 const PLAT = { tiktok: 'تيك توك', youtube: 'يوتيوب', instagram: 'إنستجرام' };
+const REFRESH_URL = 'https://selim-tiktok-numbers.netlify.app/.netlify/functions/refresh';
 
 async function loadPlatforms() {
   const st = $('#platform-status');
@@ -384,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
   b.addEventListener('click', async () => {
     b.disabled = true;
     setStatus($('#platform-status'), 'بسحب الأرقام...');
-    try { await fetch('/.netlify/functions/refresh'); } catch (e) {}
+    try { await fetch(REFRESH_URL, { mode: 'no-cors' }); } catch (e) {}
     await loadPlatforms();
     b.disabled = false;
   });
